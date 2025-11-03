@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Minimal test web.config: safe for quickly testing whether the original web.config content causes 500.19
+     - BACKUP your real web.config before replacing it on the server.
+     - This file intentionally avoids handlers, rewrite rules and iisnode sections.
+-->
+<configuration>
+  <system.webServer>
+    <!-- Serve static content and a default document (index.html). Adjust as needed. -->
+    <defaultDocument>
+      <files>
+        <clear />
+        <add value="index.html" />
+      </files>
+    </defaultDocument>
+
+    <staticContent>
+      <!-- Common mime types; adjust only if you need extra mappings -->
+      <remove fileExtension=".json" />
+      <mimeMap fileExtension=".json" mimeType="application/json" />
+    </staticContent>
+  </system.webServer>
+</configuration>

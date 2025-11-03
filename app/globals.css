@@ -1,0 +1,269 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Fuente BR Hendrix - Principal */
+@font-face {
+  font-family: 'BR Hendrix';
+  src: url('/fonts/BRHendrix-Light.woff2') format('woff2'),
+       url('/fonts/BRHendrix-Light.woff') format('woff');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap; /* Mejor performance */
+}
+
+@font-face {
+  font-family: 'BR Hendrix';
+  src: url('/fonts/BRHendrix-Regular.woff2') format('woff2'),
+       url('/fonts/BRHendrix-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'BR Hendrix';
+  src: url('/fonts/BRHendrix-Medium.woff2') format('woff2'),
+       url('/fonts/BRHendrix-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'BR Hendrix';
+  src: url('/fonts/BRHendrix-Bold.woff2') format('woff2'),
+       url('/fonts/BRHendrix-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Critical CSS para above-the-fold - Mobile First */
+.hero-section {
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translateZ(0); /* Force GPU acceleration */
+}
+
+/* Optimización de animaciones para mobile */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse {
+    animation: none;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .5;
+  }
+}
+
+/* Critical styles inline - Above the fold only */
+.critical-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.critical-hero {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  padding: 2.5rem 1rem;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .critical-hero {
+    padding: 6rem 2rem;
+  }
+}
+
+/* Mejorar contraste para accesibilidad */
+.text-muted-foreground {
+  color: oklch(0.35 0 0) !important; /* Mejor contraste */
+}
+
+:root {
+  --font-sans: 'BR Hendrix', system-ui, Arial, 'Helvetica', sans-serif;
+  /* Updated color palette for ACEM academy branding with better contrast */
+  --background: oklch(1 0 0); /* Pure white */
+  --foreground: oklch(0.2 0 0); /* Darker text for better contrast */
+  --card: oklch(0.98 0.01 330); /* Light pink background for cards */
+  --card-foreground: oklch(0.2 0 0); /* Darker text */
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0 0);
+  --primary: oklch(0.4 0.22 350); /* Darker primary for better contrast */
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.55 0.25 330); /* Darker secondary */
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.94 0.01 60); /* Slightly darker muted */
+  --muted-foreground: oklch(0.35 0 0); /* Better contrast */
+  --accent: oklch(0.55 0.25 330); /* Darker accent */
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.5 0.25 25); /* Better contrast */
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.85 0 0); /* Darker borders for better visibility */
+  --input: oklch(0.95 0 0);
+  --ring: oklch(0.4 0.22 350 / 0.5);
+  --chart-1: oklch(0.98 0 0);
+  --chart-2: oklch(0.9 0 0);
+  --chart-3: oklch(0.85 0.1 150);
+  --chart-4: oklch(0.8 0 0);
+  --chart-5: oklch(0.75 0.15 60);
+  --radius: 0.5rem;
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.2 0 0);
+  --sidebar-primary: oklch(0.4 0.22 350);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.55 0.25 330);
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(0.85 0 0);
+  --sidebar-ring: oklch(0.4 0.22 350 / 0.5);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+/*   --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono); */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    font-family: var(--font-sans);
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Estilos para TikTok embeds - Respetar dimensiones naturales */
+.tiktok-embed {
+  margin: 0 auto !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+.tiktok-embed iframe {
+  border: none !important;
+  border-radius: 8px !important;
+}
+
+.tiktok-embed blockquote {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Responsive - solo ajustar en móviles muy pequeños */
+@media (max-width: 350px) {
+  .tiktok-embed {
+    transform: scale(0.9) !important;
+    transform-origin: center !important;
+  }
+}
+
+/* Estilos para flechas del carrusel */
+.carousel-button {
+  background: rgba(0, 0, 0, 0.7) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: white !important;
+  backdrop-filter: blur(8px) !important;
+  transition: all 0.3s ease !important;
+}
+
+.carousel-button:hover {
+  background: rgba(0, 0, 0, 0.9) !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  transform: scale(1.1) !important;
+}
+
+.carousel-button:disabled {
+  opacity: 0.3 !important;
+  pointer-events: none !important;
+}

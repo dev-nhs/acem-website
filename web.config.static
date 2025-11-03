@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- web.config.static: safe minimal config for serving a static 'out' folder
+     - Use this if vas a servir la carpeta 'out' directamente desde IIS.
+     - No contiene reglas de rewrite para evitar dependencias en URL Rewrite/ARR.
+     - Si tu app necesita fallback (SPA) y tienes URL Rewrite instalado, puedo generar una versión con rewrite.
+-->
+<configuration>
+  <system.webServer>
+    <defaultDocument>
+      <files>
+        <clear />
+        <add value="index.html" />
+      </files>
+    </defaultDocument>
+
+    <staticContent>
+      <!-- Asegura los mime types básicos para imágenes y fuentes -->
+      <mimeMap fileExtension=".svg" mimeType="image/svg+xml" />
+      <mimeMap fileExtension=".webp" mimeType="image/webp" />
+      <mimeMap fileExtension=".woff2" mimeType="font/woff2" />
+      <remove fileExtension=".json" />
+      <mimeMap fileExtension=".json" mimeType="application/json" />
+    </staticContent>
+  </system.webServer>
+</configuration>

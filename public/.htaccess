@@ -1,0 +1,47 @@
+# ACEM Website - Configuración sin caché
+# Basado en estructura SPA con redirecciones
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Permitir acceso directo a archivos estáticos
+  RewriteRule ^_next/static/ - [L]
+  RewriteRule ^images/ - [L]
+  RewriteRule ^fonts/ - [L]
+  RewriteRule ^favicon\.ico$ - [L]
+  RewriteRule ^robots\.txt$ - [L]
+  RewriteRule ^sitemap\.xml$ - [L]
+
+  # SPA fallback - permitir index.html directo
+  RewriteRule ^index\.html$ - [L]
+  
+  # Redirecciones de secciones a anchors (para SEO y navegación directa)
+  RewriteRule ^ciclos/?$ /#ciclos [R=301,L]
+  RewriteRule ^nosotros/?$ /#nosotros [R=301,L]
+  RewriteRule ^contacto/?$ /#contacto [R=301,L]
+  RewriteRule ^programas/?$ /#programas [R=301,L]
+  RewriteRule ^testimonios/?$ /#testimonios [R=301,L]
+  
+  # Fallback para cualquier otra ruta no encontrada
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
+
+# Compresión gzip (sin cambios)
+AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml
+
+# MIME types básicos
+<IfModule mod_mime.c>
+    AddType text/css .css
+    AddType application/javascript .js
+    AddType image/webp .webp
+    AddType font/woff2 .woff2
+    AddType font/woff .woff
+</IfModule>
+
+# Handler PHP (mantener para cPanel)
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php74___lsphp .php .php7 .phtml
+</IfModule>
